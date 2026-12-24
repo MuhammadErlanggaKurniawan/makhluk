@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Makhluk</title>
+<meta name="description" content="Ratusan makhluk dengan otak kecil. Tidak ada yang mengajari mereka berburu atau kabur.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+<canvas id="air" tabindex="0" aria-label="Setetes air berisi mangsa dan pemangsa. Klik satu makhluk untuk mengikutinya."></canvas>
+<canvas id="lapis" aria-hidden="true"></canvas>
+
+<header>
+  <h1>Makhluk</h1>
+  <p id="isi" role="status">Mengambil setetes air…</p>
+</header>
+
+<aside id="kartu" hidden aria-label="Makhluk yang diikuti">
+  <h2 id="siapa"></h2>
+  <p id="riwayat"></p>
+  <canvas id="otak" role="img" aria-label="Otak makhluk ini sedang bekerja: mata di kiri, sel otak di tengah, gerakan di kanan"></canvas>
+  <p id="mata"></p>
+  <button id="lepas" type="button">Lepas</button>
+</aside>
+
+<footer>
+  <div class="tombol">
+    <button id="jeda" type="button">Jeda</button>
+    <button id="cepat" type="button" aria-pressed="false">Percepat</button>
+    <button id="ikutMangsa" type="button">Ikuti mangsa</button>
+    <button id="ikutPemangsa" type="button">Ikuti pemangsa</button>
+    <button id="buktinya" type="button">Buktinya</button>
+  </div>
+  <div class="zaman">
+    <label for="zMangsa">Mangsa <output id="oMangsa"></output></label>
+    <input id="zMangsa" type="range" min="0" step="1">
+    <label for="zPemangsa">Pemangsa <output id="oPemangsa"></output></label>
+    <input id="zPemangsa" type="range" min="0" step="1">
+  </div>
+</footer>
+
+<dialog id="bukti" aria-labelledby="jBukti">
+  <button id="tutup" type="button">Tutup</button>
+  <h2 id="jBukti">Apakah mereka benar-benar belajar?</h2>
+  <p id="tMulai"></p>
+  <h3 id="jPemangsa"></h3>
+  <p>Pemangsa dari tiap zaman dilepas ke kolam berisi mangsa hari pertama. Tangkapan per menit untuk satu pemangsa. Garis tipis satu kolam, garis tebal nilai tengahnya.</p>
+  <div id="gPemangsa" class="grafik"></div>
+  <h3 id="jMangsa"></h3>
+  <p id="tMangsa"></p>
+  <div id="gMangsa" class="grafik"></div>
+  <h3 id="jMata"></h3>
+  <p id="tMata"></p>
+  <div id="gMata" class="grafik"></div>
+  <details><summary>Lihat angkanya</summary><div class="gulung"><table id="angka"></table></div></details>
+  <p id="tBatas"></p>
+</dialog>
+<script type="module" src="lihat.js"></script>
+<script type="module" src="bukti.js"></script>
+</body>
+</html>
